@@ -1,0 +1,5 @@
+# Vendor SELinux file_contexts starter for Samsung Galaxy A9 Pro 2016 (SM-A910F / a9xprolte)
+# TODO: Expand based on AVC denials observed in dmesg/logcat during bring-up.
+
+/dev/vfsspi          u:object_r:fingerprint_device:s0
+/dev/sec-nfc         u:object_r:nfc_device:s0

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Framework resource overlay for Samsung Galaxy A9 Pro 2016 (SM-A910F / a9xprolte)
+  TODO: Verify brightness arrays, button flags, and network attributes against stock framework-res.apk
+-->
+<resources>
+    <!-- SM-A910F uses physical Home + capacitive Back/Recents (TC300K) -->
+    <bool name="config_showNavigationBar">false</bool>
+    <bool name="config_supportSystemNavigationKeys">true</bool>
+
+    <!-- Wi-Fi / Hotspot / Bluetooth -->
+    <bool name="config_wifi_dual_band_support">true</bool>
+    <bool name="config_wifi_background_scan_support">true</bool>
+
+    <!-- Doze / OLED -->
+    <bool name="config_dozeAfterScreenOffByDefault">true</bool>
+    <bool name="config_enableAutoPowerModes">true</bool>
+    <bool name="config_displayBrightnessLimit">false</bool>
+
+    <!-- Dual-SIM / Telephony -->
+    <bool name="config_voice_capable">true</bool>
+    <bool name="config_sms_capable">true</bool>
+</resources>

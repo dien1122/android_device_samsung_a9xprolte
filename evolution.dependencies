@@ -1,0 +1,7 @@
+[
+  {
+    "repository": "Akipe/android_kernel_samsung_a9xprolte_SM-A910F_original_samsung",
+    "target_path": "kernel/samsung/a9xprolte",
+    "branch": "main"
+  }
+]

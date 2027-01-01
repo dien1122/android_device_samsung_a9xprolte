@@ -1,0 +1,76 @@
+# Proprietary files for Samsung Galaxy A9 Pro 2016 (SM-A910F / a9xprolte)
+# Extract from stock SM-A910F Android 8.0 Oreo firmware (e.g. A910FUBS1CTK1 or A910FXXU1CZB2)
+#
+# Usage:
+#   1. Mount or unpack stock system.img (and firmware/modem if needed) to ~/a910f_dump
+#   2. Fill in the exact paths below matching files inside your dump
+#   3. Run: ./extract-files.sh ~/a910f_dump
+#
+# TIP: Also compare with bitra1n/android_device_samsung_msm8976-common/proprietary-files.txt
+#      for common Snapdragon 652 (MSM8976) blobs — but DO NOT copy tablet-only or
+#      different-sensor blobs blindly.
+
+# TODO: Audio (MSM8X16_WCD + NXP TFA speaker amp + ACDB calibrations)
+# etc/acdbdata/MTP/MTP_*.acdb
+# lib/libacdbloader.so
+# lib64/libacdbloader.so
+
+# TODO: Bluetooth (QCA WCN36xx)
+# etc/firmware/btfw32.tlv
+# etc/firmware/btnv32.bin
+# lib64/libbt-vendor.so
+
+# TODO: Camera (check rear/front sensor & BU24219 OIS libs from stock dump)
+# lib/hw/camera.msm8952.so
+# lib/libmmcamera_*.so
+# lib/libmmjpeg*.so
+
+# TODO: Display / Adreno 510 GPU
+# vendor/lib/egl/libEGL_adreno.so
+# vendor/lib/egl/libGLESv1_CM_adreno.so
+# vendor/lib/egl/libGLESv2_adreno.so
+# vendor/lib64/egl/libEGL_adreno.so
+# vendor/lib64/egl/libGLESv1_CM_adreno.so
+# vendor/lib64/egl/libGLESv2_adreno.so
+# vendor/lib/hw/vulkan.msm8952.so
+# vendor/lib64/hw/vulkan.msm8952.so
+# vendor/firmware/a510_pfp.fw
+# vendor/firmware/a510_pm4.fw
+
+# TODO: Fingerprint (VFS7XXX / Validity-Synaptics)
+# lib64/hw/fingerprint.default.so (or vendor fingerprint daemon/libs)
+# lib64/libvfs*.so
+
+# TODO: GPS / GNSS / QMI / Time services
+# vendor/bin/loc_launcher
+# vendor/bin/time_daemon
+# vendor/bin/pm-service
+# vendor/bin/pm-proxy
+# vendor/lib64/libloc_api_v02.so
+
+# TODO: NFC (Samsung SEC_NFC + ESE_P3)
+# lib64/libnfc-sec.so
+# lib64/hw/nfc_nci.msm8952.so
+# etc/libnfc-sec.conf
+
+# TODO: RIL / Radio (Samsung Dual-SIM LTE)
+# bin/rild
+# lib64/libsec-ril.so
+# lib64/libsec-ril-dsds.so
+# lib64/libril.so
+
+# TODO: Sensors (CM36655, AK09916C, BHI, SSC)
+# vendor/bin/sensors.qcom
+# vendor/lib64/libsensor1.so
+# vendor/lib64/libsensor_reg.so
+
+# TODO: Wi-Fi (PRONTO / WCN36xx built-in WLAN)
+# etc/firmware/wlan/prima/WCNSS_cfg.dat
+# etc/firmware/wlan/prima/WCNSS_qcom_cfg.ini
+# etc/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
+# etc/firmware/wlan/prima/WCNSS_wlan_dictionary.dat
+
+# TODO: Keymaster / Gatekeeper / Widevine DRM / TrustZone
+# vendor/lib64/hw/keystore.msm8952.so
+# vendor/lib64/hw/gatekeeper.msm8952.so
+# vendor/lib64/libQSEEComAPI.so

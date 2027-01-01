@@ -1,0 +1,41 @@
+#
+# system.prop for Samsung Galaxy A9 Pro 2016 (SM-A910F / a9xprolte)
+#
+
+# Display
+ro.sf.lcd_density=420
+
+# Audio
+audio.offload.buffer.size.kb=64
+audio.offload.gapless.enabled=true
+persist.audio.fluence.voicecall=true
+persist.audio.fluence.speaker=true
+
+# Bluetooth
+ro.bluetooth.dun=false
+ro.bluetooth.sap=false
+ro.qualcomm.bluetooth.ftp=true
+ro.qualcomm.bluetooth.hfp=true
+ro.qualcomm.bluetooth.hsp=true
+ro.qualcomm.bluetooth.map=true
+ro.qualcomm.bluetooth.nap=true
+ro.qualcomm.bluetooth.opp=true
+ro.qualcomm.bluetooth.pbap=true
+
+# Camera
+camera2.portability.force_api=1
+persist.camera.HAL3.enabled=0
+
+# GPS
+ro.gps.agps_provider=1
+
+# RIL (Dual-SIM LTE — verify exact rild.libpath / multisim props from stock Oreo)
+rild.libpath=/vendor/lib64/libsec-ril.so
+rild.libpath2=/vendor/lib64/libsec-ril-dsds.so
+persist.radio.multisim.config=dsds
+ro.telephony.default_network=9,9
+ro.telephony.call_ring.multiple=false
+persist.data.mode=concurrent
+
+# Wi-Fi
+wifi.interface=wlan0

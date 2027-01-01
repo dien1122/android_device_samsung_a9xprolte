@@ -1,0 +1,19 @@
+#
+# ueventd.qcom.rc starter for Samsung Galaxy A9 Pro 2016 (SM-A910F / a9xprolte)
+# TODO: Populate exact device nodes from stock SM-A910F Oreo boot.img ueventd.qcom.rc
+#
+
+# Fingerprint (VFS7XXX)
+/dev/vfsspi               0660   system     system
+
+# NFC (Samsung SEC_NFC)
+/dev/sec-nfc              0660   nfc        nfc
+
+# GPU / ION / Display
+/dev/kgsl-3d0             0666   system     system
+/dev/ion                  0664   system     system
+
+# Modem / QMI / SMD
+/dev/smd*                 0660   radio      radio
+/dev/qseecom              0660   system     drmrpc
+/dev/diag                 0660   system     qcom_diag
