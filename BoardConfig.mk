@@ -143,7 +143,8 @@ TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
 TARGET_USES_INTERACTION_BOOST := true
 TARGET_PER_MGR_ENABLED := true
 BOARD_USES_QC_TIME_SERVICES := true
-TARGET_HAS_MEMFD_BACKPORT := true
+# TODO: memfd_create is NOT yet backported in kernel 3.10.84 source; enable only after backporting
+# TARGET_HAS_MEMFD_BACKPORT := true
 
 # Keymaster
 TARGET_PROVIDES_KEYMASTER := true

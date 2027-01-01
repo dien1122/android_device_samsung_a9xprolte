@@ -55,10 +55,20 @@ adb pull /system/build.prop stock_build.prop
 * `rootdir/etc/init.qcom.rc` & `ueventd.qcom.rc`: gộp dịch vụ cần thiết từ ramdisk `boot.img` gốc
 
 ### 4. Port & backport Kernel (`kernel/samsung/a9xprolte`)
-Fork `Akipe/android_kernel_samsung_a9xprolte_SM-A910F_original_samsung` về GitHub của bạn, gộp `msm8976_sec_defconfig` + `msm8976_sec_a9xprolte_sea_defconfig` (hoặc giữ `TARGET_KERNEL_VARIANT_CONFIG`), rồi xử lý:
-* Biên dịch được bằng GCC 4.9 / Clang cũ hoặc toolchain phù hợp trên Linux hiện đại
-* Backport tối thiểu cho Android 13: `binder`/`binderfs` (hoặc tương thích), `memfd_create`, `cgroup`, `timerfd`, `seccomp`, SELinux policy version, eBPF/netd workaround
-* Cập nhật lại `evolution.dependencies` trỏ sang repo kernel đã fork của bạn
+Đã fork sẵn tại: `dien1122/android_kernel_samsung_a9xprolte_SM-A910F_original_samsung` (nhánh `tiramisu-bringup`, đã trỏ trong `evolution.dependencies`).
+
+**Trạng thái kiểm tra kernel `3.10.84` hiện tại:**
+* Đã vá lỗi `multiple definition of 'yylloc'` trong `scripts/dtc/dtc-lexer.*` để build sạch trên Ubuntu 24.04 / host GCC 13 (không cần `HOSTCFLAGS="-fcommon"`).
+* Đã build thử thành công: `Image.gz` (`9.0M`), `Image` (`22M`), `msm8976-sec-a9xprolte-sea-r00.dtb` với toolchain `aarch64-linux-android-4.9` (`real-aarch64-linux-android-gcc`).
+* Đã có GitHub Actions workflow `.github/workflows/build-kernel.yml` tự build kernel và upload artifact.
+* Lưu ý: `./tools/dtbTool` kèm sẵn trong kernel là binary **32-bit x86 (i386)**; khi build ROM, `hardware/samsung/mkbootimg.mk` sẽ dùng `dtbTool` build từ source Android.
+* **Đã bật sẵn trong `.config`:** `CGROUPS`, `CGROUP_SCHED`, `CGROUP_FREEZER`, `CGROUP_CPUACCT`, `RESOURCE_COUNTERS`, `NAMESPACES`, `NET_NS`, `SECCOMP`, `ANDROID_BINDER_IPC` (`binder,hwbinder,vndbinder`), `SECURITY_SELINUX`, `ASHMEM`, `ION`, `ANDROID_LOW_MEMORY_KILLER`, `NETFILTER_XT_MATCH_QTAGUID`, `INET_DIAG`, `IP_NF_IPTABLES`, `IP6_NF_IPTABLES`, `ZSMALLOC`.
+* **Chưa có trong mã nguồn `3.10.84` (cần backport hoặc patch userspace Android 13):**
+  * `memfd_create` (`mm/shmem.c`)
+  * `kernel/bpf/` (`CONFIG_BPF_SYSCALL`, `CONFIG_CGROUP_BPF`)
+  * `fs/overlayfs` (`CONFIG_OVERLAY_FS`)
+  * `CONFIG_PSI`, `CONFIG_ANDROID_BINDERFS`
+* **Có trong nguồn nhưng chưa bật trong defconfig:** `CONFIG_F2FS_FS`, `CONFIG_USER_NS`.
 
 ### 5. Kiểm tra nhánh Evolution X 13
 * Trong `evolution_a9xprolte.mk`, mặc định kế thừa `vendor/lineage/config/common_full_phone.mk` (theo `Evolution-X/manifest` nhánh `tiramisu`).
